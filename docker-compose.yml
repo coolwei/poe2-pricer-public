@@ -1,0 +1,18 @@
+services:
+  poe2-pricer:
+    build: .
+    image: localhost/poe2-pricer:latest
+    restart: unless-stopped
+    ports:
+      - "${BIND_HOST:?請設定區網或Tailscale IP}:${BIND_PORT:-8088}:8088"
+    env_file: .env
+    environment:
+      # 與上方埠號綁定使用同一個值，因此 0.0.0.0 或公網 IP 會被 config.py 拒絕而無法啟動。
+      BIND_HOST: "${BIND_HOST:?請設定區網或Tailscale IP}"
+      DB_PATH: /app/data/poe2_pricer.db
+    volumes:
+      - ./data:/app/data:rw
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

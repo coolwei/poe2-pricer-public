@@ -1,0 +1,39 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# 密鑰
+.env
+.env.*
+!.env.example
+
+# 執行期資料
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite3
+*.log
+
+# 額外的本機秘密、備份與 SQLite 檔案
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+*.db.bak
+*.bak
+.DS_Store

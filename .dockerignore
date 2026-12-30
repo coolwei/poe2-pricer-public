@@ -1,0 +1,7 @@
+# 白名單：只有建置需要的檔案會送進建置環境，.env 與 data/ 永遠不會進入映像。
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+**/__pycache__
